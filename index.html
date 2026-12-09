@@ -257,6 +257,14 @@
       .loc-card .btn { margin-top: auto; justify-content: center; }
 
       /* ---------- Video ---------- */
+      .video-featured { margin-bottom: 26px; border-radius: var(--radius-lg); }
+      .video-featured .video-frame { aspect-ratio: 16 / 9; }
+      .video-featured .video-meta { align-items: flex-start; padding: 18px 22px; }
+      .video-featured .video-meta strong { display: block; font-size: 16.5px; }
+      .video-featured .video-meta p { margin: 5px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; max-width: 620px; font-weight: 500; }
+      .video-featured .video-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+      .video-featured .video-side a { font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; }
+      .video-featured .video-side a:hover { text-decoration: underline; }
       .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
       .video-card { background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 0.3s ease, transform 0.3s ease; }
       .video-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
@@ -268,7 +276,8 @@
       .section-cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 
       /* ---------- Dokumentasi ---------- */
-      .gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: stretch; }
+      .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+      .gallery-note { grid-column: 1 / -1; }
       figure.shot { margin: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); position: relative; }
       figure.shot img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
       figure.shot figcaption {
@@ -366,6 +375,8 @@
         .games-banner { flex-direction: column; align-items: stretch; padding: 24px; }
         .games-banner .gb-text { min-width: 0; }
         .games-banner .btn { justify-content: center; }
+        .video-featured .video-meta { flex-direction: column; }
+        .video-featured .video-side { flex-direction: row; align-items: center; gap: 14px; }
         .attach { flex-wrap: wrap; row-gap: 10px; padding: 18px 20px; }
         .attach-body { flex: 1 1 180px; }
         .attach .tag, .attach a.open-link { margin-left: auto; }
@@ -620,6 +631,19 @@
           <h2>Video Implementasi</h2>
           <p>Lima cuplikan video pendek dari kegiatan pembelajaran di kelas 3 SD 195 Isola pada 12 November 2026.</p>
         </div>
+        <article class="video-card video-featured">
+          <div class="video-frame"><iframe src="https://drive.google.com/file/d/1alq785qLnqZZeeAMHBjULZoVeIJC2S8G/preview" title="Rekap Implementasi Kelompok 1 — SD 195 Isola" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+          <div class="video-meta">
+            <div>
+              <strong>Rekap Implementasi Kelompok 1 — SD 195 Isola</strong>
+              <p>Video rekap kegiatan implementasi media pembelajaran Kelompok 1 di kelas 3 SD 195 Isola pada 12 November 2026.</p>
+            </div>
+            <div class="video-side">
+              <span>23 detik</span>
+              <a href="https://drive.google.com/file/d/1alq785qLnqZZeeAMHBjULZoVeIJC2S8G/view" target="_blank" rel="noopener">Buka di Drive →</a>
+            </div>
+          </div>
+        </article>
         <div class="video-grid">
           <article class="video-card">
             <div class="video-frame"><iframe src="https://drive.google.com/file/d/1lCoxfXlx1kqXvtGwl9BmIDKVO2q5IBqc/preview" title="Video implementasi 1" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
@@ -660,16 +684,16 @@
         </div>
         <div class="gallery">
           <figure class="shot">
-            <img id="docPhoto" src="assets/dokumentasi-kelas.svg" alt="Anggota Kelompok 1 membawakan materi Sejarah Islam di depan kelas 3 SD 195 Isola dengan PPT ditampilkan di layar" />
+            <img class="doc-photo" src="assets/dokumentasi-kelas.svg" alt="Anggota Kelompok 1 membawakan materi Sejarah Islam di depan kelas 3 SD 195 Isola dengan PPT ditampilkan di layar" />
             <figcaption>Pembelajaran Sejarah Islam di kelas 3 SD 195 Isola — materi ditampilkan melalui layar proyektor.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img class="doc-photo" src="assets/dokumentasi-gilang-mengajar.svg" alt="Gilang Ramadan mengenakan blazer merah mengajar di depan kelas 3 SD 195 Isola, siswa-siswi duduk menyimak" />
+            <figcaption>Gilang Ramadan menyampaikan materi di depan kelas dengan blazer merah, siswa-siswi kelas 3 menyimak dari bangku masing-masing.</figcaption>
           </figure>
           <div class="gallery-note">
             <h3>Sedang Berlangsung di Kelas</h3>
-            <p>Pada foto ini, anggota kelompok membawakan materi PAI Bab V di depan kelas dengan jas almamater UPI, sementara tayangan media pembelajaran tampil di layar di sisi kelas dan siswa menyimak dari bangku masing-masing.</p>
-            <div class="pending">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-              <span>Foto dokumentasi tambahan dari anggota kelompok lainnya menyusul dan akan ditambahkan ke galeri ini.</span>
-            </div>
+            <p>Pada foto-foto ini, anggota kelompok membawakan materi PAI Bab V di depan kelas dengan jas almamater UPI, sementara tayangan media pembelajaran tampil di layar di sisi kelas dan siswa menyimak dari bangku masing-masing.</p>
           </div>
         </div>
       </div>
@@ -728,7 +752,7 @@
 
     <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto dokumentasi ukuran penuh">
       <button id="lightboxClose" aria-label="Tutup foto">×</button>
-      <img src="assets/dokumentasi-kelas.svg" alt="Foto dokumentasi implementasi di kelas 3 SD 195 Isola ukuran penuh" />
+      <img id="lightboxImg" src="assets/dokumentasi-kelas.svg" alt="Foto dokumentasi implementasi di kelas 3 SD 195 Isola ukuran penuh" />
     </div>
 
     <script>
@@ -746,10 +770,17 @@
           }
         });
 
-        var photo = document.getElementById("docPhoto");
         var lightbox = document.getElementById("lightbox");
+        var lightboxImg = document.getElementById("lightboxImg");
         var closeBtn = document.getElementById("lightboxClose");
-        photo.addEventListener("click", function () { lightbox.classList.add("open"); });
+        var photos = document.querySelectorAll(".doc-photo");
+        for (var i = 0; i < photos.length; i++) {
+          photos[i].addEventListener("click", function () {
+            lightboxImg.src = this.getAttribute("src");
+            lightboxImg.alt = this.getAttribute("alt");
+            lightbox.classList.add("open");
+          });
+        }
         closeBtn.addEventListener("click", function () { lightbox.classList.remove("open"); });
         lightbox.addEventListener("click", function (e) {
           if (e.target === lightbox) lightbox.classList.remove("open");
