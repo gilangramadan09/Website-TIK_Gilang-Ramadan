@@ -1,4 +1,3 @@
-<!-- Deploy trigger: Vercel Git reconnect 2026-12-09 -->
 <!doctype html>
 <html lang="id">
   <head>
@@ -86,26 +85,61 @@
       }
       .nav-toggle svg { width: 22px; height: 22px; stroke: var(--red-dark); }
 
-      /* ---------- Hero ---------- */
+      /* ---------- Hero slider ---------- */
       .hero {
-        background:
-          radial-gradient(560px 340px at 88% -60px, rgba(255, 190, 198, 0.35), rgba(255, 190, 198, 0) 70%),
-          radial-gradient(480px 300px at -80px 110%, rgba(126, 34, 46, 0.55), rgba(126, 34, 46, 0) 70%),
-          linear-gradient(150deg, #8c2733 0%, var(--red) 62%, var(--red-bright) 115%);
+        background: var(--red-dark);
         color: #fff; position: relative; overflow: hidden;
         border-radius: 0 0 44px 44px;
+        min-height: 600px; display: flex; align-items: center;
       }
-      .hero::before {
-        content: ""; position: absolute; right: -90px; top: -110px;
-        width: 340px; height: 340px; border-radius: 50%;
-        background: rgba(255, 255, 255, 0.07);
+      .hero-slides { position: absolute; inset: 0; }
+      .hero-slide {
+        position: absolute; inset: 0; opacity: 0; visibility: hidden;
+        transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+        pointer-events: none;
       }
-      .hero::after {
-        content: ""; position: absolute; right: 130px; bottom: -170px;
-        width: 300px; height: 300px; border-radius: 50%;
-        background: rgba(255, 255, 255, 0.05);
+      .hero-slide.is-active {
+        opacity: 1; visibility: visible;
+        transition: opacity 0.9s ease;
+        pointer-events: auto;
       }
-      .hero-inner { padding: 76px 0 68px; position: relative; z-index: 1; max-width: 780px; }
+      .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+      .hero-slide-1 img { object-position: 50% 30%; }
+      .hero-slide-2 img { object-position: 50% 46%; }
+      .hero-slide iframe { width: 100%; height: 100%; border: 0; display: block; background: #241114; }
+      .hero-slide video { width: 100%; height: 100%; object-fit: cover; display: block; background: #241114; }
+      .hero-shade {
+        position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background:
+          linear-gradient(98deg, rgba(94, 18, 27, 0.88) 0%, rgba(126, 34, 46, 0.64) 52%, rgba(126, 34, 46, 0.28) 100%),
+          linear-gradient(to top, rgba(60, 8, 14, 0.55) 0%, rgba(60, 8, 14, 0) 42%);
+      }
+      .hero-inner { padding: 84px 0 108px; position: relative; z-index: 2; width: 100%; }
+      .hero-inner-content { max-width: 780px; }
+      .hero-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+      .hero-controls-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 22px; }
+      .hero-dots { display: flex; align-items: center; gap: 2px; }
+      .hero-dot {
+        border: none; background: none; padding: 8px 5px; cursor: pointer;
+        display: grid; place-items: center; min-height: 36px;
+      }
+      .hero-dot span {
+        display: block; width: 9px; height: 9px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.5);
+        transition: width 0.35s ease, background 0.35s ease;
+      }
+      .hero-dot.is-active span { width: 28px; background: #fff; }
+      .hero-arrows { display: flex; gap: 10px; }
+      .hero-arrow {
+        width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        background: rgba(126, 34, 46, 0.35);
+        backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+        display: grid; place-items: center; padding: 0;
+        transition: background 0.25s ease;
+      }
+      .hero-arrow:hover { background: rgba(255, 255, 255, 0.18); }
+      .hero-arrow svg { width: 20px; height: 20px; stroke: #fff; }
       .hero .course {
         display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
         background: rgba(255,255,255,0.13);
@@ -278,7 +312,9 @@
 
       /* ---------- Dokumentasi ---------- */
       .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
-      .gallery-note { grid-column: 1 / -1; }
+      figure.shot-video { aspect-ratio: 3 / 4; background: #241114; }
+      figure.shot-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      figure.shot-video figcaption { pointer-events: none; }
       figure.shot { margin: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); position: relative; }
       figure.shot img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
       figure.shot figcaption {
@@ -365,9 +401,12 @@
       @media (max-width: 560px) {
         .team, .video-grid { grid-template-columns: 1fr; }
         section { padding: 60px 0; }
-        .hero { border-radius: 0 0 32px 32px; }
+        .hero { border-radius: 0 0 32px 32px; min-height: 540px; }
         footer { border-radius: 32px 32px 0 0; }
-        .hero-inner { padding: 52px 0 50px; }
+        .hero-inner { padding: 54px 0 104px; }
+        .hero-slide-1 img { object-position: 50% 26%; }
+        .hero-slide-2 img { object-position: 50% 42%; }
+        .hero-arrow { width: 42px; height: 42px; }
         .sec-head p { padding-left: 0; }
         .sec-head h2::before { display: none; }
         .step { grid-template-columns: 46px minmax(0, 1fr); gap: 16px; padding: 22px 20px; }
@@ -384,7 +423,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .btn, .member, .video-card, .attach { transition: none; }
+        .btn, .member, .video-card, .attach, .hero-slide, .hero-dot span, .hero-arrow { transition: none; }
         .btn:hover, .member:hover, .video-card:hover { transform: none; }
       }
     </style>
@@ -415,24 +454,55 @@
 
     <!-- ================= HERO ================= -->
     <div class="hero" id="beranda">
-      <div class="wrap hero-inner">
-        <span class="course">Literasi TIK dan Media Pembelajaran · Kelompok 1</span>
-        <h1>Petualangan Sejarah Islam: <span class="accent">Belajar Bab V Sambil Bermain</span></h1>
-        <p class="lead">Media pembelajaran berbasis gamifikasi dan video untuk materi PAI Kelas III Bab V “Aku Suka Belajar Sejarah Islam”, diimplementasikan di kelas 3 SD 195 Isola.</p>
-        <div class="hero-facts">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>SD 195 Isola · Kelas 3</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Kamis, 12 November 2026</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Guru pamong: Bapak Faqih, S.Pd.</span>
+      <div class="hero-slides" id="heroSlides" role="region" aria-roledescription="carousel" aria-label="Foto dan video kegiatan implementasi">
+        <div class="hero-slide hero-slide-1 is-active" role="group" aria-roledescription="slide" aria-label="Slide 1 dari 3">
+          <img src="assets/lokasi-gilang-faqih.svg" alt="Gilang Ramadan berpose bersama Bapak Faqih, S.Pd., guru pamong, di ruangan sekolah dengan latar lemari piala" />
         </div>
-        <div class="hero-cta">
-          <a class="btn btn-white" href="https://flamingo-slhshb.my.canva.site/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a5 5 0 0 0-4.9 6l.7 3.5A3 3 0 0 0 5.4 17c.9 0 1.7-.4 2.3-1L9 14.5h6L16.3 16c.6.6 1.4 1 2.3 1a3 3 0 0 0 2.9-2.5l.7-3.5a5 5 0 0 0-4.9-6Z"/></svg>
-            Mainkan Quiz Gamifikasi
-          </a>
-          <a class="btn btn-outline" href="#video">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>
-            Tonton Video Implementasi
-          </a>
+        <div class="hero-slide hero-slide-2" role="group" aria-roledescription="slide" aria-label="Slide 2 dari 3">
+          <img src="assets/hero-slide-2.svg" alt="Shabran Syamil bersama seorang guru dan anggota Kelompok 1 berpose bertiga di depan dinding hijau" loading="lazy" />
+        </div>
+        <div class="hero-slide hero-slide-video" role="group" aria-roledescription="slide" aria-label="Slide 3 dari 3">
+          <video id="heroVideo" data-src="https://drive.google.com/uc?export=download&id=10EBzPq8_F1FRmr9nHy5-2bpfebAAHze0" autoplay muted loop playsinline preload="none" poster="assets/dokumentasi-kelas.svg" aria-label="Video anak-anak bermain Games"></video>
+        </div>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-inner-content">
+          <span class="course">Literasi TIK dan Media Pembelajaran · Kelompok 1</span>
+          <h1>Petualangan Sejarah Islam: <span class="accent">Belajar Bab V Sambil Bermain</span></h1>
+          <p class="lead">Media pembelajaran berbasis gamifikasi dan video untuk materi PAI Kelas III Bab V “Aku Suka Belajar Sejarah Islam”, diimplementasikan di kelas 3 SD 195 Isola.</p>
+          <div class="hero-facts">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>SD 195 Isola · Kelas 3</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Kamis, 12 November 2026</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Guru pamong: Bapak Faqih, S.Pd.</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-white" href="https://flamingo-slhshb.my.canva.site/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a5 5 0 0 0-4.9 6l.7 3.5A3 3 0 0 0 5.4 17c.9 0 1.7-.4 2.3-1L9 14.5h6L16.3 16c.6.6 1.4 1 2.3 1a3 3 0 0 0 2.9-2.5l.7-3.5a5 5 0 0 0-4.9-6Z"/></svg>
+              Mainkan Quiz Gamifikasi
+            </a>
+            <a class="btn btn-outline" href="#video">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>
+              Tonton Video Implementasi
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <div class="wrap hero-controls-inner">
+          <div class="hero-dots" role="tablist" aria-label="Pilih slide">
+            <button class="hero-dot is-active" type="button" aria-label="Slide 1" aria-current="true"><span></span></button>
+            <button class="hero-dot" type="button" aria-label="Slide 2"><span></span></button>
+            <button class="hero-dot" type="button" aria-label="Slide 3"><span></span></button>
+          </div>
+          <div class="hero-arrows">
+            <button class="hero-arrow" id="heroPrev" type="button" aria-label="Slide sebelumnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="hero-arrow" id="heroNext" type="button" aria-label="Slide berikutnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -689,8 +759,12 @@
             <figcaption>Pembelajaran Sejarah Islam di kelas 3 SD 195 Isola — materi ditampilkan melalui layar proyektor.</figcaption>
           </figure>
           <figure class="shot">
-            <img class="doc-photo" src="assets/dokumentasi-gilang-mengajar.svg" alt="Gilang Ramadan menjelaskan materi di depan layar, siswa-siswi kelas 3 menyimak dari bangku masing-masing" />
-            <figcaption>Gilang Ramadan menjelaskan materi di depan layar, siswa-siswi kelas 3 menyimak dari bangku masing-masing.</figcaption>
+            <img class="doc-photo" src="assets/dokumentasi-gilang-mengajar.svg" alt="Dapa menjelaskan materi di depan layar di kelas 3 SD 195 Isola, siswa-siswi menyimak dari bangku masing-masing" />
+            <figcaption>Dapa menjelaskan materi di depan layar, siswa-siswi kelas 3 menyimak dari bangku masing-masing.</figcaption>
+          </figure>
+          <figure class="shot shot-video">
+            <iframe src="https://drive.google.com/file/d/17DBjwWjc4WQ-P0E8eTBRcBeoDK9z3RpH/preview" title="Dokumentasi - Gilang mengajak murid belajar dengan bermain" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <figcaption>Gilang sedang mengajak murid untuk belajar dengan bermain</figcaption>
           </figure>
           <div class="gallery-note">
             <h3>Sedang Berlangsung di Kelas</h3>
@@ -770,6 +844,84 @@
             toggle.setAttribute("aria-expanded", "false");
           }
         });
+
+        /* ---------- Hero slider ---------- */
+        var hero = document.getElementById("beranda");
+        var heroSlides = hero.querySelectorAll(".hero-slide");
+        var heroDots = hero.querySelectorAll(".hero-dot");
+        var heroVideo = document.getElementById("heroVideo");
+        var heroVideoSrc = heroVideo.getAttribute("data-src");
+        var heroCurrent = 0;
+        var heroTimer = null;
+        var heroDelay = 5000;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function heroShow(n) {
+          var prev = heroCurrent;
+          heroCurrent = ((n % heroSlides.length) + heroSlides.length) % heroSlides.length;
+          heroSlides[prev].classList.remove("is-active");
+          heroSlides[heroCurrent].classList.add("is-active");
+          heroDots[prev].classList.remove("is-active");
+          heroDots[prev].removeAttribute("aria-current");
+          heroDots[heroCurrent].classList.add("is-active");
+          heroDots[heroCurrent].setAttribute("aria-current", "true");
+          if (heroSlides[heroCurrent].classList.contains("hero-slide-video")) {
+            if (heroVideo.getAttribute("src") !== heroVideoSrc) {
+              heroVideo.setAttribute("src", heroVideoSrc);
+              heroVideo.load();
+            }
+            heroVideo.muted = true;
+            var playPromise = heroVideo.play();
+            if (playPromise && playPromise.catch) { playPromise.catch(function () {}); }
+          } else if (heroVideo.getAttribute("src")) {
+            heroVideo.pause();
+            try { heroVideo.currentTime = 0; } catch (err) {}
+            heroVideo.removeAttribute("src");
+            heroVideo.load();
+          }
+        }
+        function heroStart() {
+          if (reduceMotion || heroTimer !== null) return;
+          heroTimer = window.setInterval(function () { heroShow(heroCurrent + 1); }, heroDelay);
+        }
+        function heroStop() {
+          if (heroTimer !== null) { window.clearInterval(heroTimer); heroTimer = null; }
+        }
+        function heroRestart() { heroStop(); heroStart(); }
+
+        document.getElementById("heroPrev").addEventListener("click", function () {
+          heroShow(heroCurrent - 1); heroRestart();
+        });
+        document.getElementById("heroNext").addEventListener("click", function () {
+          heroShow(heroCurrent + 1); heroRestart();
+        });
+        for (var d = 0; d < heroDots.length; d++) {
+          (function (idx) {
+            heroDots[idx].addEventListener("click", function () {
+              heroShow(idx); heroRestart();
+            });
+          })(d);
+        }
+        hero.addEventListener("mouseenter", heroStop);
+        hero.addEventListener("mouseleave", heroStart);
+        hero.addEventListener("focusin", heroStop);
+        hero.addEventListener("focusout", heroStart);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) heroStop(); else heroStart();
+        });
+        var touchX = null;
+        hero.addEventListener("touchstart", function (e) {
+          touchX = e.changedTouches[0].clientX;
+          heroStop();
+        }, { passive: true });
+        hero.addEventListener("touchend", function (e) {
+          if (touchX === null) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 42) heroShow(heroCurrent + (dx < 0 ? 1 : -1));
+          heroRestart();
+        }, { passive: true });
+        heroStart();
 
         var lightbox = document.getElementById("lightbox");
         var lightboxImg = document.getElementById("lightboxImg");
